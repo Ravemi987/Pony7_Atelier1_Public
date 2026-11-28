@@ -1,6 +1,4 @@
 #include "config.h"
-#include <stdlib.h>
-
 
 RLConfig RLDefaultConfig(void) {
     return (RLConfig){

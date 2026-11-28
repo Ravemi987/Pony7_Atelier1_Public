@@ -1,8 +1,6 @@
 #include "agent_impl_1.h"
 
-
 typedef void (*ActionFunc)(void *context);
-
 
 void moveLeft(void *args) {
     if (args) return;

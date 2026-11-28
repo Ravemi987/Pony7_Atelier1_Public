@@ -1,10 +1,6 @@
-#include <stdio.h>
-#include <stdlib.h>
-
 #include "agent.h"
 #include "action.h"
 #include "state.h"
-
 
 void executeAgent(RLModel *m, RLAgent *agent) {
     RLState currentState = agent->initialState;
