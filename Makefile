@@ -26,10 +26,19 @@ VPATH = $(shell find $(SRCDIR) -type d)
 APP_SRCS = $(wildcard $(APPDIR)/*.c)
 TARGETS = $(patsubst $(APPDIR)/%.c, %, $(APP_SRCS))
 
-all: $(OBJDIR) $(TARGETS)
+# Cible vulnérable pour l'atelier
+VULN_TARGET = vuln
+VULN_SRC = vuln.c
+
+all: $(OBJDIR) $(TARGETS) $(VULN_TARGET)
 
 $(OBJDIR):
 	mkdir -p $(OBJDIR)
+
+# Compilation de la cible vulnérable (sans protections mémoire)
+$(VULN_TARGET): $(VULN_SRC)
+	$(CC) -m32 -fno-stack-protector -z execstack -no-pie -O0 $< -o $@
+	@echo "--- Cible vulnérable $@ créée ---"
 
 # Compilation des modules (grâce à VPATH, il trouve les .c)
 $(OBJDIR)/%.o: %.c
@@ -41,6 +50,6 @@ $(OBJDIR)/%.o: %.c
 	@echo "--- Exécutable $@ créé ---"
 
 clean:
-	rm -rf $(OBJDIR) $(TARGETS)
+	rm -rf $(OBJDIR) $(TARGETS) $(VULN_TARGET) exploit.bin
 
 .PHONY: all clean

@@ -6,7 +6,7 @@ RLConfig RLDefaultConfig(void) {
         .epsilon = 1e-4,
         .alpha = 1,
         .steps = 10,
-        .epochs = 100
+        .epochs = 200
     };
 }
 

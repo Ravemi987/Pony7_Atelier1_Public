@@ -4,7 +4,8 @@
 #include <stdlib.h>
 #include <string.h>
 #include <float.h>
-#include <stdint.h>
+#include <stdbool.h>
+#include <stdio.h>
 #include <math.h>
 
 typedef struct s_rl_env RLEnv;
@@ -232,31 +233,45 @@ void QLearning(RLModel *m) {
     float alpha = m->config.alpha;
     float gamma = m->config.gamma;
     RLEnv *env = m->userData;
+    int terminalCrash = RLEnvGetNS(env) - 2; // 516
+    int terminalPwned = RLEnvGetNS(env) - 1; // 517
 
     for (int epoch = 0; epoch < m->config.epochs; ++epoch) {
+        if (epoch % 100 == 0) {
+            printf("Epoch %d / %d...\n", epoch, m->config.epochs);
+            fflush(stdout);
+        }
+
         int state = 0;
+        RLEnvReset(env);
 
         for (int step = 0; step < m->config.steps; ++step) {
             float r = (float)rand() / (float)RAND_MAX;
             int action;
 
             if (r < m->config.epsilon) {
-                action =  rand() % RLEnvGetNA(env);
+                action = rand() % RLEnvGetNA(env);
             } else {
                 action = getBestAction(m, state);
             }
 
             int nextState = RLEnvGetTransitionState(env, state, action);
             float reward = RLEnvGetR(env, state, action);
+            bool terminal = (nextState == terminalCrash ||
+                            nextState == terminalPwned);
+            float nextValue = terminal ? 0.0f : getBestNextQValue(m, nextState);
+            float target = reward + (terminal ? 0.0f : gamma * nextValue);
+            int index = getQIndex(m, state, action);
 
-            float nextValue = getBestNextQValue(m, nextState);
-
-            m->QTable[getQIndex(m, state, action)] += alpha * (
-                reward + (gamma * nextValue) - m->QTable[getQIndex(m, state, action)]
-            );
+            m->QTable[index] += alpha * (target - m->QTable[index]);
 
             state = nextState;
+            if (state == terminalCrash || state == terminalPwned) {
+                break;
+            }
         }
+        
+        if (m->config.epsilon > 0.05f) m->config.epsilon *= 0.9995f;
     }
 
     for (int s = 0; s < RLEnvGetNS(env); ++s) {

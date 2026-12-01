@@ -1,9 +1,6 @@
 #ifndef __RL_MODEL_H__
 #define __RL_MODEL_H__
 
-#include <stdbool.h>
-#include <stdio.h>
-
 #include "env.h"
 #include "config.h"
 

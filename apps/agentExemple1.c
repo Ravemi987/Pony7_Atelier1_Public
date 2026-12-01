@@ -1,5 +1,8 @@
 #include "agent_impl_1.h"
-
+#include <stdlib.h>
+#include <stdio.h>
+#include "agent.h"
+#include <stdbool.h>
 
 int main(void) {
 

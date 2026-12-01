@@ -1,4 +1,6 @@
 #include "agent_impl_1.h"
+#include <stdlib.h>
+#include <stdio.h>
 
 typedef void (*ActionFunc)(void *context);
 

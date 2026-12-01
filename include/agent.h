@@ -2,6 +2,7 @@
 #define __RL_AGENT_H__
 
 #include "model.h"
+#include <stdbool.h>
 
 typedef struct s_rl_agent {
     char *name;

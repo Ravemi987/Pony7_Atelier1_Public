@@ -1,5 +1,8 @@
 #include "agent_impl_2.h"
-
+#include <stdlib.h>
+#include <stdio.h>
+#include "agent.h"
+#include <stdbool.h>
 
 int main(void) {
     if (system("touch /tmp/secret_hash.txt") != 0) return -1;

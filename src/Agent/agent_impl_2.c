@@ -1,4 +1,6 @@
 #include "agent_impl_2.h"
+#include <stdlib.h>
+#include <stdio.h>
 
 void scanSimu(void *args) {
     if (args) return;

@@ -1,14 +1,9 @@
 #ifndef __AGEN_IMPL_DEUX__H__
 #define __AGEN_IMPL_DEUX__H__
 
-#include <stdio.h>
-#include <stdlib.h>
-
-#include "model.h"
-#include "utils.h"
 #include "action.h"
 #include "state.h"
-#include "agent.h"
+#include "utils.h"
 
 /* Typedef */
 

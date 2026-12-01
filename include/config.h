@@ -1,9 +1,6 @@
 #ifndef __RL_CONFIG_H__
 #define __RL_CONFIG_H__
 
-#include <stdbool.h>
-#include <stdio.h>
-
 typedef struct s_rl_config RLConfig;
 
 /*
