@@ -83,7 +83,7 @@ int main(void) {
         .epsilon = 0.95f,
         .alpha = 0.25f,
         .steps = 25,
-        .epochs = 5000
+        .epochs = 2000
     };
 
     RLModelSetConfig(m, config);
@@ -111,7 +111,7 @@ int main(void) {
     executeAgent(m, &agent);
 
     if (agent.sucess) {
-        printf("\nMISSION REUSSIE ! Exploit genere (%zu octets).\n", ctx.len);
+        printf("\nSUCCESS Exploit genere (%zu octets).\n", ctx.len);
         savePayloadToFile(&ctx, "exploit.bin");
         printf("Tester l'exploit a la main : (cat exploit.bin; cat) | ./vuln\n");
     } else {

@@ -13,11 +13,12 @@ void sigsegv_handler(int sig) {
 }
 
 void copier_donnee(const char *arg) {
-    char buffer[64];
+    char buffer[84];
     printf("BUFFER_ADDR=%p\n", (void*)buffer);
     fflush(stdout);
 
     strcpy(buffer, arg);
+    printf("Donnees copiees : %s\n", buffer);
 }
 
 int main(int argc, char **argv) {
