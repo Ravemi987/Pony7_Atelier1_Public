@@ -11,15 +11,6 @@
 #define STATE_CRASH (4 * (MAX_BLOCKS + 1)) // 516
 #define STATE_PWNED (STATE_CRASH + 1)      // 517
 
-void print_payload(ExploitContext *ctx) {
-    for (size_t i = 0; i < ctx->len; i++) {
-        printf("%02x ", ctx->payload[i]);
-
-        if ((i + 1) % 16 == 0)
-            printf("\n");
-    }
-    printf("\n");
-}
 
 int main(void) {
     signal(SIGPIPE, SIG_IGN);
@@ -31,53 +22,6 @@ int main(void) {
         fprintf(stderr, "Erreur : impossible de recuperer BUFFER_ADDR depuis ./vuln\n");
         return -1;
     }
-
-    // exploitReset((void *)&ctx);
-
-    // addNopSled8((void *)&ctx);
-    // print_payload(&ctx);
-
-    // addNopSled8((void *)&ctx);
-    // print_payload(&ctx);
-
-    // addNopSled8((void *)&ctx);
-    // print_payload(&ctx);
-
-    // addNopSled8((void *)&ctx);
-    // print_payload(&ctx);
-
-    // addNopSled8((void *)&ctx);
-    // print_payload(&ctx);
-
-    // addNopSled4((void *)&ctx);
-    // print_payload(&ctx);
-
-    // putShellcodeBefore((void *)&ctx);
-    // print_payload(&ctx);
-
-    // printf("\n\n");
-
-    // putRetAddr((void *)&ctx);
-    // print_payload(&ctx);
-
-    // savePayloadToFile(&ctx, "payload.bin");
-
-    // int n = runTargetBinary(&ctx);
-
-    // switch (n) {
-    //     case 0:
-    //         printf("NORMAL\n");
-    //         break;
-    //     case 1:
-    //         printf("CRASH\n");
-    //         break;
-    //     case 2:
-    //         printf("SHELL_PWNED\n");
-    //         break;
-    //     default:
-    //         printf("RESULTAT INATTENDU : %d\n", n);
-    //         break;
-    // }
 
     printf("[Init] Cible : %s | BUFFER_ADDR = 0x%lx\n\n", ctx.binaryPath, ctx.bufferAddr);
 
